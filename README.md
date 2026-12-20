@@ -1,6 +1,17 @@
 # Hotkey Typer
 
+> **Retired:** Hotkey Typer is no longer in active development, and no further active development is planned. The existing source code, [releases, and downloads](https://github.com/jamesmontemagno/app-hotkeytyper/releases) remain available. See [migration guidance](#moving-to-clipboard-next) below.
+
 A tiny Windows Forms utility that types a predefined block of text into the currently focused application using a global hotkey. It's perfect for demos, tutorials, or any workflow where you need to reproduce long prompts quickly and naturally.
+
+## Moving to Clipboard Next
+
+[Clipboard Next](https://github.com/jamesmontemagno/clipboard-next) is an option for organizing and **pasting** snippets. It puts a snippet on the clipboard for you to paste; it does not reproduce Hotkey Typer's character-by-character simulated typing. An optional typing action is being explored in [Clipboard Next PR #20](https://github.com/jamesmontemagno/clipboard-next/pull/20); it is work in progress, not a shipped replacement.
+
+1. In Hotkey Typer, save any edits and click **Stop Typing** if typing is in progress. Exit via the notification-area icon's **Exit** menu; minimizing to the tray leaves the hotkey active. If you configured Windows or another tool to start Hotkey Typer automatically, disable that startup entry. Avoid reusing its shortcut while Hotkey Typer is running, or choose a different shortcut to prevent conflicts.
+2. Back up `settings.json` beside the Hotkey Typer executable in a safe location before removing or moving anything. It contains your saved snippets and settings, including the configured hotkey. If you use file source mode, also back up the separately stored source file identified by `FileSourcePath`; the settings contain its path, not its contents. Keep these backups private.
+3. Review each snippet in Hotkey Typer (or the `Snippets` entries in the backup; older settings may use `PredefinedText`) and any file-source content. Copy selected text into Clipboard Next's editor, or use **Import** with [supported Markdown or plain text](https://github.com/jamesmontemagno/clipboard-next/blob/main/windows/README.md#importing-snippets). Do not import Hotkey Typer's `settings.json` as a Clipboard Next queue.
+4. Plain text import creates one snippet per nonblank line. For multiline content, add it directly in the editor or use a Markdown fenced code block with **Keep each code block as one multiline snippet** enabled. Preview and review imported text, names, order, and line breaks before appending or replacing the queue. Test pasting into a blank document first; multiline text pasted into a terminal may execute commands.
 
 <img width="644" height="422" alt="image" src="https://github.com/user-attachments/assets/9945b97b-60dc-46ec-bb7b-35f9fc34762b" />
 
@@ -53,7 +64,7 @@ On first run, the application will prompt you to configure your global hotkey. Y
 - **Requirements**: 
   - Must include at least one modifier key (Ctrl, Shift, Alt, or Win)
   - Must include a primary key (letter, number, or function key)
-- **Clear**: Clears the current hotkey (you'll need to set a new one to use the app)
+- **Stop using the hotkey**: Exit Hotkey Typer from its tray menu; minimizing it does not unregister the hotkey.
 - **Conflict handling**: If your chosen hotkey is already in use by another application, the app will notify you and revert to the previous working hotkey
 
 The hotkey configuration is saved in `settings.json` and persists across restarts.

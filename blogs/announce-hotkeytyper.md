@@ -4,6 +4,8 @@ date: 2025-09-26
 author: James Montemagno
 ---
 
+> **Retired:** Hotkey Typer is no longer in active development, and no further active development is planned. The existing source, [releases, and downloads](https://github.com/jamesmontemagno/app-hotkeytyper/releases) remain available. This announcement is historical; see the [README and migration guidance](https://github.com/jamesmontemagno/app-hotkeytyper#moving-to-clipboard-next) for current information.
+
 ## The problem I wanted to solve
 
 When I'm recording demos or making videos I often need to reproduce long prompts or blocks of text on-screen. Manually retyping them every time is slow and error-prone, and pasting from the clipboard can feel jerky and reveal private content. I wanted a tiny, reliable app that would let me press a global hotkey and have the application type a predefined, human-like block of text into whatever app currently has focus — perfect for demos, tutorials, and repeatable workflows.
@@ -14,7 +16,7 @@ Enter Hotkey Typer: a small Windows Forms utility that types back long prompts u
 
 ## What Hotkey Typer does
 
-- Register a global hotkey (defaults to CTRL+SHIFT+1) that works across applications
+- Register a configurable global hotkey that works across applications
 - Type a predefined text snippet into the currently focused window with human-like timing
 - Save your snippet and typing speed to a `settings.json` file for persistence
 - Minimize to the system tray so it runs unobtrusively in the background
@@ -23,7 +25,7 @@ This is intentionally minimal — it solves one problem very well: quickly and r
 
 ## Quick feature tour
 
-- Global hotkey: Press CTRL+SHIFT+1 from any running application to trigger typing.
+- Global hotkey: Press your configured shortcut from any running application to trigger typing.
 - Human-like typing: Characters are sent one-by-one with randomized delays so the result looks natural on screen.
 - Typing speed slider: Choose from Very Slow through Very Fast (1–10) to simulate different typing paces.
 - Persistent settings: Your text and speed are saved to `settings.json` in the app directory.
@@ -52,7 +54,7 @@ dotnet build
 dotnet run
 ```
 
-The app will start and register the default hotkey. Enter your desired text, click Update Text, then switch to any application and press CTRL+SHIFT+1 to have the app type your snippet.
+On first run, configure a hotkey. Enter your desired text, click Save, then switch to another application and press your configured hotkey to have the app type your snippet.
 
 If you want the app to always run in the background, minimize it to the tray.
 
